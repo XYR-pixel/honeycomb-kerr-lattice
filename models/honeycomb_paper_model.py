@@ -173,7 +173,8 @@ def coupling_map(f_hz, voltage=BIAS_V, g=1.0, edge_mask=None):
 
 
 def ring_block_and_drives(
-    f_hz, i_plus, i_minus, n2=N2_SI, beta_tpa=BETA_TPA_SI, alpha0=ALPHA0_SI, kappa=KAPPA, cross_factor=2.0
+    f_hz, i_plus, i_minus, n2=N2_SI, beta_tpa=BETA_TPA_SI, alpha0=ALPHA0_SI,
+    kappa=KAPPA, cross_factor=2.0, *, ng=NG,
 ):
     """Compute exact 6x6 S-matrices and CCW/CW intracavity drive operators for all 13 rings.
 
@@ -183,7 +184,7 @@ def ring_block_and_drives(
     """
     t = float(np.sqrt(1.0 - kappa ** 2))
     lam = C0 / f_hz
-    phi_lin = 2.0 * np.pi * LR * NG * (f_hz - F0) / C0
+    phi_lin = 2.0 * np.pi * LR * ng * (f_hz - F0) / C0
     kerr_pref = 2.0 * np.pi * LR * n2 / lam
     tpa_pref = 0.5 * LR * beta_tpa
 

@@ -128,6 +128,40 @@ The simulator itself is not redistributed. Its exported outputs are included und
 
 The archived files in `data/` are the versions used for the manuscript. Reruns write to `build/`; compare the new files with the archived ones if you are checking reproducibility.
 
+## Trainable mesh feasibility simulation
+
+Run these commands serially from the repository root with the manuscript model's Python dependencies. On Windows, point `TMP`, `TEMP`, `PYTHONPYCACHEPREFIX`, and `MPLCONFIGDIR` to a workspace directory to keep temporary files on that drive. The simulation entry points limit native compute libraries to one thread. They accept an optional absolute `--deadline` ISO 8601 timestamp with a UTC offset.
+
+```text
+python models/run_trainable_mesh_cascade.py --out build/trainable/coarse
+python models/run_trainable_mesh_cascade.py --refine-from build/trainable/coarse --out build/trainable/refined
+python models/run_trainable_mesh_logic.py --stage fit --cascade-dir build/trainable/coarse --out build/trainable/logic
+python models/run_trainable_mesh_logic.py --stage test --out build/trainable/logic
+python figures/plot_trainable_mesh.py --cascade build/trainable/coarse --refined build/trainable/refined --logic build/trainable/logic --out build/trainable/feasibility
+```
+
+To run the three Boolean tasks and controls at the optical condition of the SOI shared-bias cascade winner, use a fresh output directory and independent streams. The bias search fits new phases and thresholds at that same condition.
+
+```text
+python models/run_trainable_mesh_logic.py --stage fit --refined-soi build/trainable/refined/cascade_refined_conditions.json --skip-circle --seed-offset 700001 --out build/trainable/refined-logic
+python models/run_trainable_mesh_logic.py --stage test --out build/trainable/refined-logic
+```
+
+### Cascade
+
+- The main circuit is the manuscript's 13 rings and 15 honeycomb edges. The nominal SOI run uses S4.1's four codewords, 79 mW total, the Table S3 bias voltages, and −3.5 GHz detuning. The AlGaAsOI CW Kerr model uses S5.1's ring optical parameters and 9.48 mW nominal input. The AlGaAsOI sweep uses 10 mW, also the cap for its power continuations.
+- The symmetric three-bus field coupling κ ranges from 0.05 to 0.30. At cold round-trip field retention ρ the circulating-power FWHM in phase is `4 asin[(1 − ρ)/(2 sqrt(ρ))]`. This linewidth includes the three bus couplers and linear ring propagation. Intrinsic and external Q use separate logarithmic power-decay rates. The scan ranks by the fewest rings across the four input patterns above `|Φ+ − Φ−| > 0.10 FWHM`, then the mean count and minimum forward power. The refinement includes a finer nominal-bias grid and a shared phase-vector screen. Counts are per mode.
+- The edge CSV represents 15 bidirectional links as 30 directed interventions per input pattern with three central-difference steps. At A, add `δ η × (P+ + P−)/2` to `P+` and subtract it from `P−`. The single-edge calculation holds A's incident fields fixed, transmits the field change on the selected edge, holds B's other incident fields fixed, and solves B's local response. The full-network calculation clamps A to the prescribed directional powers and re-solves fields and the other 12 rings. Both hold all external drives and biases fixed. Their difference includes multi-edge paths and feedback. The clamps are numerical interventions. The linear control's scattering is independent of the clamped circulation.
+- `cascade_conditions.json` and `cascade_refined_conditions.json` record ring powers, phase splits, cold linewidths, boundary powers, residuals, and branch-sensitivity checks. `cascade_sweep.jsonl`, `cascade_refine_grid.jsonl`, and `cascade_refine_bias.jsonl` retain the parameter screen and unresolved cases. Forward power sums Out1–4. The 18-port balance includes complementary ports, reflections, and Monitor.
+
+### Fixed readout
+
+- The score is `Re(E_Out2)` in `sqrt(W)` with φ₀ = 0, gain 1, and the rule `score >= threshold` for class 1. Each task fits the 15 phases using clean codewords or circle prototypes, then fits the scalar threshold on training samples. XNOR uses the same score direction. XOR/XNOR use S4.1 codes. Three-bit parity uses signs on Input2–4 with Input1 as reference. Circles use independent phases `πx1/2` and `πx2/2` on Input2 and Input3 with inner radii 0.25–0.43 and outer radii 0.72–0.91. The radius gap and phase encoding permit linear interference to separate these two classes.
+- Default limits per trained group are 96 proposals, 12 local restarts with up to 100 evaluations each, and up to 6 independently reproduced finalists scored on training data. The same limits apply to linear and tree controls. The fixed-random control uses one seeded phase vector for all tasks and fits a threshold for each. The tree cuts MZI6, MZI10, and MZI15 and retrains with the same budget.
+- The shared operating condition is chosen from nominal SOI and two coarse cascade winners using training metrics from the three Boolean tasks. The held-out stage reads the frozen phases and thresholds. It uses separate training and test streams, common perturbations across paired controls within each task, 1% Gaussian relative drive-amplitude jitter rescaled to the prescribed total incident power, and independent additive I/Q noise with σ = 3 × 10⁻⁵ sqrt(W) per quadrature. The Boolean split is 256/512 and the circle split is 128/256. Seeds and codebooks are in the script. The NPZ files contain realized inputs, labels, noise, fields, residuals, and scores. JSON reports include signed noiseless margins and unresolved solve counts.
+
+The simulation concerns CW optical steady states. Initial-state and parameter continuation probes measure numerical branch accessibility. Time-domain stability, carrier dynamics, thermo-optic locking, phase actuator heating, and fabrication tolerances fall outside this feasibility model. The AlGaAsOI comparison retains the AMZI model, ring radius, and topology while substituting the S5.1 ring parameters. Its zero TPA and the low propagation losses screened here are model inputs. Failed solves are labeled unresolved and count as errors on the held-out split.
+
 ## Scope and limitations
 
 - This is a numerical study. No fabricated device or experimental data are included.
