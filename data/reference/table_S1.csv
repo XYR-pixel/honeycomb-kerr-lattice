@@ -1,0 +1,50 @@
+device,parameter,value,unit
+Operating point,Reference wavelength,1555.83,nm
+Operating point,Reference frequency,192.6897,THz
+Operating point,Instantaneous detuning,-3.5,GHz
+Operating point,p-i-n detuning,+3.5,GHz
+Six-port SOI MRR,Waveguide width,450,nm
+Six-port SOI MRR,Waveguide height,220,nm
+Six-port SOI MRR,TE0 fraction,97.6,%
+Six-port SOI MRR,Centerline ring radius,6.0,um
+Six-port SOI MRR,Ring circumference,37.70,um
+Six-port SOI MRR,Ring-to-bus gap (FDTD reference),180,nm
+Six-port SOI MRR,Bus centerline radius (FDTD reference),6.63,um
+Six-port SOI MRR,Input arc (FDTD reference),20,deg
+Six-port SOI MRR,Eigenmode phase index,2.3462,dimensionless
+Six-port SOI MRR,Group index,4.3385,dimensionless
+Six-port SOI MRR,Numerical cold-cavity round-trip phase (equivalent to order 57),0,rad
+Six-port SOI MRR,Effective mode area,7.60e-14,m^2
+Six-port SOI MRR,Linear propagation loss,2.0,dB/cm
+Six-port SOI MRR,Linear propagation coefficient,46.05,1/m
+Six-port SOI MRR,Kerr coefficient,4.5e-18,m^2/W
+Six-port SOI MRR,TPA coefficient,8.0e-12,m/W
+Six-port SOI MRR,Symmetric field coupling,0.10,dimensionless
+Six-port SOI MRR,Power coupling,1.0,%
+Six-port SOI MRR,Loaded Q,2.07e4,dimensionless
+Six-port SOI MRR,FWHM,9.30,GHz
+Six-port SOI MRR,FSR,1.833,THz
+Six-port SOI MRR,Photon lifetime (TCMT),17.16,ps
+Omega AMZI,Lower straight arm,40.0,um
+Omega AMZI,Upper heater length,40.0,um
+Omega AMZI,Vertical stub,3.10,um
+Omega AMZI,Trim length,12,um
+Omega AMZI,Bend radius (four 90 deg arcs),5.0,um
+Omega AMZI,Arm length difference,37.61,um
+Omega AMZI,Upper arm length,77.61,um
+Omega AMZI,Nominal coupler excess transmission factor,1.0,dimensionless
+Omega AMZI,Loss sensitivity (per coupler),0.1 to 0.2,dB
+Omega AMZI,Upper and lower arm power transmission,1.0 each,dimensionless
+Omega AMZI,Nominal phase index,2.342054317,dimensionless
+Omega AMZI,Trim phase index,2.391193695,dimensionless
+Omega AMZI,Group index,4.20,dimensionless
+Omega AMZI,FSR,1.898,THz
+Omega AMZI,Lower arm delay,0.560,ps
+Omega AMZI,Upper arm delay,1.087,ps
+Omega AMZI,Differential arm delay,0.527,ps
+Omega AMZI,Heater resistance,200,ohm
+Omega AMZI,Half-wave power,25,mW
+Omega AMZI,Half-wave voltage (sqrt(5) V),2.236,V
+Omega AMZI,Heater time constant,10,us
+Omega AMZI,3 dB thermal bandwidth,15.9,kHz
+Omega AMZI,Ideal 50/50 crossing (0 to V_pi at f0),6.93,us

@@ -1,0 +1,7 @@
+approach,nonlinearity,external_loop,crossings,tunable,evidence,references_doi
+MZI mesh,external,no,yes,yes,experiment,10.1038/nphoton.2017.93 | 10.1038/s41467-017-00714-1 | 10.1021/acsphotonics.9b01230
+Hex mesh,none,no,not reported,yes,experiment,10.1038/s41467-026-75557-w
+Passive RC,detector,no,not reported,readout only,experiment,10.1038/ncomms4541 | 10.1038/s41566-026-01968-2
+MRR array RC,in cavity,no,not reported,no,simulation/experiment,10.1109/jstqe.2018.2836985 | 10.1002/adom.202403133
+Time-multiplexed RC,in cavity,yes,no,bias only,simulation/experiment,10.1364/OE.444063 | 10.1364/oe.514617
+This work,"in cavity, programmable",no,no,15 AMZIs,simulation,

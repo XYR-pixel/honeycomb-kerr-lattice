@@ -1,0 +1,404 @@
+{
+  "operating_point": {
+    "f_test_hz": 192686156656547.75,
+    "detuning_ghz": -3.5,
+    "nominal_total_power_mW": 79.00000000000001,
+    "n2_m2_per_W": 4.5e-18,
+    "beta_TPA_m_per_W": 8e-12,
+    "alpha0_1_per_m": 46.0517,
+    "balanced_amzi_voltage_V": 1.5869604073286208
+  },
+  "lossless_18port_max_energy_error": 2.6201263381153694e-14,
+  "lossless_18port_max_dphi_mrad": 15.733327293764837,
+  "demo_total_out4_mW": 1.1430706326409386,
+  "demo_monitor_mW": 2.9190394250041156,
+  "demo_max_ring_dphi_mrad": 11.371798405066853,
+  "xor_benchmarks": {
+    "Linear": {
+      "coherent_iq_accuracy": 0.50390625,
+      "direct_intensity_accuracy": 1.0,
+      "normalized_field_xor_contrast": 2.5428387316451454e-16,
+      "raw_field_xor_contrast_sqrt_W": 2.6093032173288503e-17,
+      "max_ring_dphi_mrad": 0.0,
+      "max_ring_dtww": 0.0,
+      "nominal_pattern_scores_iq": [
+        0.48997241803408453,
+        0.4938015159993925,
+        0.495765675631203,
+        0.49959477359650073
+      ],
+      "per_pattern_acc_iq": [
+        0.578125,
+        0.46875,
+        0.515625,
+        0.453125
+      ]
+    },
+    "TPA only": {
+      "coherent_iq_accuracy": 1.0,
+      "direct_intensity_accuracy": 1.0,
+      "normalized_field_xor_contrast": 0.08382156610768135,
+      "raw_field_xor_contrast_sqrt_W": 0.007321219189392379,
+      "max_ring_dphi_mrad": 0.0,
+      "max_ring_dtww": 0.030414013946122278,
+      "nominal_pattern_scores_iq": [
+        0.0040423731102108285,
+        1.0000020392970728,
+        0.9968476393232736,
+        0.003116324487004274
+      ],
+      "per_pattern_acc_iq": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Kerr only": {
+      "coherent_iq_accuracy": 1.0,
+      "direct_intensity_accuracy": 1.0,
+      "normalized_field_xor_contrast": 0.6049684743994802,
+      "raw_field_xor_contrast_sqrt_W": 0.09676752593132452,
+      "max_ring_dphi_mrad": 13.766482820495094,
+      "max_ring_dtww": 0.3325188425096873,
+      "nominal_pattern_scores_iq": [
+        -0.0003248803493313135,
+        1.0006159794396186,
+        0.9995763745950954,
+        -0.002871218161234701
+      ],
+      "per_pattern_acc_iq": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Kerr + TPA": {
+      "coherent_iq_accuracy": 1.0,
+      "direct_intensity_accuracy": 1.0,
+      "normalized_field_xor_contrast": 0.5075598050934768,
+      "raw_field_xor_contrast_sqrt_W": 0.050954286102661714,
+      "max_ring_dphi_mrad": 11.371798405066853,
+      "max_ring_dtww": 0.23733855225542996,
+      "nominal_pattern_scores_iq": [
+        0.0006463717255422718,
+        0.9995159894173236,
+        0.9996609152840974,
+        0.002680521033567418
+      ],
+      "per_pattern_acc_iq": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "noise_sweep": {
+    "iq_noise_grid_sqrt_W": [
+      1e-05,
+      1.5844510404824528e-05,
+      2.510485099685927e-05,
+      3.977740728313061e-05,
+      6.302535435745058e-05,
+      9.986058828843765e-05,
+      0.00015822421301680487,
+      0.0002506985189439937,
+      0.0003972195291882207,
+      0.0006293748963222262,
+      0.0009972137093312871,
+      0.0015800362993333224,
+      0.002503490158478727,
+      0.0039666575864391995,
+      0.0062849747400711975,
+      0.009958234766311741,
+      0.01577833543685117,
+      0.025
+    ],
+    "accuracy": {
+      "Linear": [
+        0.52734375,
+        0.52734375,
+        0.5078125,
+        0.505859375,
+        0.529296875,
+        0.53125,
+        0.54296875,
+        0.54296875,
+        0.54296875,
+        0.54296875,
+        0.533203125,
+        0.51953125,
+        0.521484375,
+        0.521484375,
+        0.509765625,
+        0.501953125,
+        0.505859375,
+        0.51953125
+      ],
+      "TPA only": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.98046875,
+        0.927734375,
+        0.794921875,
+        0.705078125,
+        0.6328125,
+        0.5546875,
+        0.533203125,
+        0.515625,
+        0.517578125
+      ],
+      "Kerr only": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.990234375,
+        0.912109375,
+        0.80078125
+      ],
+      "Kerr + TPA": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9765625,
+        0.888671875,
+        0.759765625,
+        0.68359375
+      ]
+    }
+  },
+  "power_sweep": {
+    "pin_grid_mW": [
+      10.0,
+      15.0,
+      25.0,
+      35.0,
+      65.0,
+      79.0
+    ],
+    "sigma_sqrt_W": 0.0015,
+    "contrast": {
+      "Linear": [
+        1.2807800641345276e-16,
+        1.8280980777217697e-16,
+        1.8525070247613548e-16,
+        2.596537853683955e-16,
+        1.9635541412511602e-16,
+        2.5428387316451454e-16
+      ],
+      "TPA only": [
+        0.015579115324108297,
+        0.02255039300852482,
+        0.03516798977533915,
+        0.04632241668035441,
+        0.07348355560353001,
+        0.08382156610768135
+      ],
+      "Kerr only": [
+        0.28643015932927285,
+        0.40760674635903915,
+        0.36724328673428647,
+        0.45361061330524133,
+        0.5289221966461436,
+        0.6049684743994802
+      ],
+      "Kerr + TPA": [
+        0.17127142570521753,
+        0.2732925076387456,
+        0.3783557207437863,
+        0.3977044374030358,
+        0.49336002799131823,
+        0.5075598050934768
+      ]
+    },
+    "accuracy": {
+      "Linear": [
+        0.5078125,
+        0.4921875,
+        0.5078125,
+        0.515625,
+        0.53125,
+        0.5234375
+      ],
+      "TPA only": [
+        0.5234375,
+        0.546875,
+        0.609375,
+        0.703125,
+        0.78125,
+        0.8125
+      ],
+      "Kerr only": [
+        0.875,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Kerr + TPA": [
+        0.7734375,
+        0.9453125,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "ablations_79mW": {
+    "Full honeycomb (cross=2, asym bias)": {
+      "coherent_iq_accuracy": 1.0,
+      "direct_intensity_accuracy": 1.0,
+      "normalized_field_xor_contrast": 0.5075598050934768,
+      "raw_field_xor_contrast_sqrt_W": 0.050954286102661714,
+      "max_ring_dphi_mrad": 11.371798405066853,
+      "max_ring_dtww": 0.23733855225542996,
+      "nominal_pattern_scores_iq": [
+        0.0006463717255422718,
+        0.9995159894173236,
+        0.9996609152840974,
+        0.002680521033567418
+      ],
+      "per_pattern_acc_iq": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "coherent_iq_accuracy_sigma5e4": 1.0
+    },
+    "No cross-coupling (cross=0, asym bias)": {
+      "coherent_iq_accuracy": 1.0,
+      "direct_intensity_accuracy": 1.0,
+      "normalized_field_xor_contrast": 0.40844352948090495,
+      "raw_field_xor_contrast_sqrt_W": 0.03665443171767653,
+      "max_ring_dphi_mrad": 9.954247611540874,
+      "max_ring_dtww": 0.28423942697018856,
+      "nominal_pattern_scores_iq": [
+        0.00010137166770501915,
+        0.9996994647786809,
+        0.9996444486764562,
+        0.002952210088593754
+      ],
+      "per_pattern_acc_iq": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "coherent_iq_accuracy_sigma5e4": 1.0
+    },
+    "Balanced AMZIs (cross=2, 50/50 split)": {
+      "coherent_iq_accuracy": 1.0,
+      "direct_intensity_accuracy": 1.0,
+      "normalized_field_xor_contrast": 0.6920657957319316,
+      "raw_field_xor_contrast_sqrt_W": 0.0826741943957024,
+      "max_ring_dphi_mrad": 11.387941095855716,
+      "max_ring_dtww": 0.22998947758045285,
+      "nominal_pattern_scores_iq": [
+        0.0008297498285559368,
+        0.9982614845739676,
+        1.0011091884910637,
+        0.0003555301204514194
+      ],
+      "per_pattern_acc_iq": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "coherent_iq_accuracy_sigma5e4": 1.0
+    },
+    "Acyclic tree (cross=2, 3 loops cut)": {
+      "coherent_iq_accuracy": 1.0,
+      "direct_intensity_accuracy": 1.0,
+      "normalized_field_xor_contrast": 0.27984337200130777,
+      "raw_field_xor_contrast_sqrt_W": 0.006060711486743511,
+      "max_ring_dphi_mrad": 9.751645623571994,
+      "max_ring_dtww": 0.21066169273382304,
+      "nominal_pattern_scores_iq": [
+        0.004131503333905218,
+        0.9993713619632925,
+        1.0002502652545875,
+        0.008339894023230265
+      ],
+      "per_pattern_acc_iq": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "coherent_iq_accuracy_sigma5e4": 0.97265625
+    }
+  },
+  "single_unit_ablation_50mW": {
+    "theta_0p25pi_cross2": {
+      "dphi_mrad": 9.754857234956875,
+      "abs_dphi_mrad": 9.754857234956875,
+      "abs_dtww": 0.2231228116995821,
+      "p_circ_plus_W": 0.1323248001196272,
+      "p_circ_minus_W": 1.2141621193332703
+    },
+    "theta_0p25pi_cross0": {
+      "dphi_mrad": -9.671035984529345,
+      "abs_dphi_mrad": 9.671035984529345,
+      "abs_dtww": 0.27968420101462116,
+      "p_circ_plus_W": 0.20069687600258312,
+      "p_circ_minus_W": 1.2732382153088324
+    },
+    "theta_0p50pi_cross2": {
+      "dphi_mrad": 0.0,
+      "abs_dphi_mrad": 0.0,
+      "abs_dtww": 0.0,
+      "p_circ_plus_W": 0.6225008091200944,
+      "p_circ_minus_W": 0.6225008091200944
+    },
+    "peak_over_theta_cross2": {
+      "dphi_mrad": 12.96650081976795,
+      "abs_dphi_mrad": 12.96650081976795,
+      "abs_dtww": 0.2753168691635892,
+      "p_circ_plus_W": 0.0,
+      "p_circ_minus_W": 1.4380163797959755
+    },
+    "peak_over_theta_cross0": {
+      "dphi_mrad": -12.96650081976795,
+      "abs_dphi_mrad": 12.96650081976795,
+      "abs_dtww": 0.3552801433865493,
+      "p_circ_plus_W": 0.0,
+      "p_circ_minus_W": 1.4380163797959755
+    }
+  }
+}

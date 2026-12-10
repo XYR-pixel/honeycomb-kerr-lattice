@@ -1,0 +1,10 @@
+{
+  "f0_hz": 192689656656547.75,
+  "lambda0_nm": 1555.830568188481,
+  "nominal_index": 2.3420543168513324,
+  "assumed_group_index": 4.2,
+  "straight_arm_um": 40.0,
+  "delta_l_um": 37.61341878979922,
+  "trim_length_um": 12.0,
+  "trim_index": 2.391193695064428
+}
