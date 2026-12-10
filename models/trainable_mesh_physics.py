@@ -94,12 +94,12 @@ class ConvergenceError(RuntimeError):
     pass
 
 
-def ring_response(condition, power):
+def ring_response(condition, power, kerr_factors=None):
     """Call the paper's S18/S19 blocks with powers in W, I=P/Aeff."""
     blocks, d_plus, d_minus, phi_plus, phi_minus, *_ = paper.ring_block_and_drives(
         condition.frequency, power[:, 0] / condition.aeff_m2, power[:, 1] / condition.aeff_m2,
         n2=condition.n2_m2_per_W, beta_tpa=condition.beta_tpa_m_per_W,
-        alpha0=condition.alpha0, kappa=condition.kappa, ng=condition.ng,
+        alpha0=condition.alpha0, kappa=condition.kappa, ng=condition.ng, kerr_factors=kerr_factors,
     )
     return blocks, np.stack((d_plus, d_minus), axis=1), np.column_stack((phi_plus, phi_minus))
 
@@ -111,8 +111,11 @@ def by_direction(fields):
 class Mesh:
     """Full bidirectional network, with an optional frozen-intensity ring intervention."""
 
-    def __init__(self, condition, theta=THETA_NOMINAL, edge_mask=None):
+    def __init__(self, condition, theta=THETA_NOMINAL, edge_mask=None, *, kerr_factors=None):
         self.condition = condition
+        self.kerr_factors = (1., 2.) if kerr_factors is None else kerr_factors
+        if condition.beta_tpa_m_per_W and self.kerr_factors != (1., 2.):
+            raise ValueError("Independent Kerr factors require zero TPA in this solver")
         self.theta = np.asarray(theta)
         self.mask = np.ones(N_PHASES) if edge_mask is None else np.asarray(edge_mask)
         # theta is a phase, while the existing AMZI entry point takes unsigned voltage.
@@ -133,7 +136,7 @@ class Mesh:
         return external
 
     def evaluate(self, power, external):
-        blocks, drives, phase = ring_response(self.condition, power)
+        blocks, drives, phase = ring_response(self.condition, power, self.kerr_factors)
         scattering = np.zeros((SIZE, SIZE), dtype=complex)
         scattering[BLOCK_ROWS, BLOCK_COLS] = blocks
         product = self.weight[:, 0, None] * scattering[self.partners[:, 0]]
@@ -165,8 +168,9 @@ class Mesh:
         direct_arc = np.zeros((N, 2, 3, count), dtype=complex)
         if n_p:
             step = 1e-6  # W of effective power
-            s_hi, d_hi, _ = ring_response(self.condition, state.power + step / 3)
-            s_lo, d_lo, _ = ring_response(self.condition, state.power - step / 3)
+            perturbation = step / sum(self.kerr_factors)
+            s_hi, d_hi, _ = ring_response(self.condition, state.power + perturbation, self.kerr_factors)
+            s_lo, d_lo, _ = ring_response(self.condition, state.power - perturbation, self.kerr_factors)
             inc = state.incoming.reshape(N, 6)
             direct_out[ROWS, OUT_STATE_COLUMN] = np.einsum(
                 "rij,rj->ri", (s_hi - s_lo) / (2 * step), inc,
@@ -191,7 +195,8 @@ class Mesh:
         if n_p:
             for arr in (power_prime, outgoing_prime):
                 pcols = arr[:, :n_p].reshape(len(arr), N, 2)
-                pcols += 2 * pcols[:, :, ::-1].copy()
+                spm, xpm = self.kerr_factors
+                pcols[:] = spm*pcols + xpm*pcols[:, :, ::-1]
         return power_prime, outgoing_prime
 
     def solve(self, source, initial=None, *, clamp=None, max_nfev=75, fallback=True):

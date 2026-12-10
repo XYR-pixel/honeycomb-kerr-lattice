@@ -162,6 +162,56 @@ python models/run_trainable_mesh_logic.py --stage test --out build/trainable/ref
 
 The simulation concerns CW optical steady states. Initial-state and parameter continuation probes measure numerical branch accessibility. Time-domain stability, carrier dynamics, thermo-optic locking, phase actuator heating, and fabrication tolerances fall outside this feasibility model. The AlGaAsOI comparison retains the AMZI model, ring radius, and topology while substituting the S5.1 ring parameters. Its zero TPA and the low propagation losses screened here are model inputs. Failed solves are labeled unresolved and count as errors on the held-out split.
 
+## Round two time-domain logic
+
+Run from the repository root with the same Python environment. Use a fresh output directory when changing the protocol. On the Windows study machine, source the earlier environment file before running any command. This keeps temporary files and caches on the project drive and sets native compute libraries to one thread. Execute the stages serially.
+
+```powershell
+. D:/newpaper/trainable-mesh-results/env.ps1
+$round2 = 'D:/newpaper/trainable-mesh-results/round-2'
+
+python models/run_trainable_mesh_round2_diagnostics.py --stage workpoints --out $round2
+python models/run_trainable_mesh_round2_diagnostics.py --stage sweeps --out $round2
+python models/run_trainable_mesh_round2_diagnostics.py --stage delays --out $round2
+
+python models/run_trainable_mesh_round2.py --stage two --out $round2
+python models/run_trainable_mesh_round2.py --stage parity --out $round2
+python models/run_trainable_mesh_round2.py --stage three --out $round2
+python models/run_trainable_mesh_round2.py --stage detuning --out $round2
+python models/run_trainable_mesh_round2.py --stage ablation --out $round2
+python models/run_trainable_mesh_round2.py --stage numerics --out $round2
+python models/run_trainable_mesh_round2_diagnostics.py --stage extended --out $round2
+python models/run_trainable_mesh_round2_diagnostics.py --stage stability --out $round2
+python models/run_trainable_mesh_round2.py --stage delayed-logic --out $round2
+
+python models/summarize_trainable_mesh_round2.py --out $round2
+python figures/plot_trainable_mesh_round2.py --data $round2 --out "$round2/figures"
+```
+
+Search-budget sensitivity of the full-versus-tree gap (separate output directory; the first 64 pool candidates match the base run, and seeds, noise and qualification are unchanged):
+
+```powershell
+python models/run_trainable_mesh_round2_budget.py --out "$round2-budget"   # pool 256, 126 proxy evals/restart, 28 clean screens, 5 finalists
+python models/run_trainable_mesh_round2_budget.py --out "$round2-budget" --summarize-against $round2
+```
+
+Use `--deadline-epoch` on the coverage runner to set a Unix-seconds cutoff. Per-function JSON and NPZ files are checkpoints. The summary audits fit-file hashes, recomputes training and holdout decisions from saved samples, and preserves all prespecified functions in the denominator.
+
+### Optical model and branch preparation
+
+- The state is `b = a/sqrt(tau_rt)`, where `|a|²` is energy in J and `|b|²` is circulating power in W. Each port field has units of `sqrt(W)`. Equations S20–S23 give the linear amplitude decay `(3*kappa² + alpha0*L)/(2*tau_rt)`, the `-i*kappa` bus radiation term, and the `-i*kappa/tau_rt` incident-field drive term in the equation for `b`. The pump detuning is `f_pump - f_ring`, and a positive Kerr coefficient increases that detuning in the `-i*DeltaOmega*b` convention. The cold frequency is the design's `f0_hz`. The magnitude and sign of the complex 1/3 drop coefficient are compared with the transfer matrix around that common zero. The TCMT Lorentzian FWHM is `gamma/pi` in Hz when the amplitude decay `gamma` is in inverse seconds.
+- The main integrator retains both carrier-phase AMZI matrices and closes their envelope feedback instantaneously. It uses exponential midpoint integration of the nonlinear term and the exact affine forcing over each step in the linear part. The diagnostic RK4 calculation restores both physical envelope delays (approximately 0.560 and 1.087 ps) with fractional history interpolation. TCMT represents one resonant mode per direction. The comparison transfer matrix retains the three finite ring segments and a round-trip denominator, which produces small isolated-line and same-branch complex-field differences. No dynamical thermal, carrier, actuator, or disorder mechanism is included in the nominal optical equations.
+- Each independent pattern or noisy realization starts with zero cavity field and zero optical input. The field envelope interpolates across the square roots of the power fractions `0, 1/4, 1/2, 3/4, 1` over 1.6 ns, followed by constant input. The study uses 8 ps integration steps for training and holdout. The stop rule checks a 0.4 ns window of field and state drift and the terminal RHS residual, after at least 1.2 ns of hold and up to 32 ns. The Out2 drift limit is `3e-6 sqrt(W)`. The state drift and residual limits are `2e-4`, scaled by the state amplitude and, for the residual, the photon decay rate. Failed trajectories count as incorrect and disqualify the fit from verified coverage.
+- The operational AlGaAsOI condition is fixed at 10 mW, `kappa=.05`, `alpha0=.1 dB/cm`, pump detuning `-.6 GHz`, and the S5.1 optical coefficients. The two power diagnostics deliberately reach 1.5 times their separate work points, or 15 mW for AlGaAsOI and 118.5 mW for SOI. Their compact fixtures contain the round-one frozen inputs, bias vectors, and distinct candidate transfer roots. Direction comparisons require both endpoints at a given power to meet the settling rule. The 2% state separation criterion and the `3e-5 sqrt(W)` field comparison tolerance are exported with state/field distances and bracket status. Delay checks use a separate all-outgoing-port drift criterion at the same field tolerance as Out2 settling.
+
+### Paired function coverage
+
+- The only optimized circuit settings are 15 AMZI phases, and each fit obtains one scalar threshold from training. Every family uses `Re(E_Out2)` at unit gain with class 1 for scores at or above the threshold. The tree opens MZI6, MZI10, and MZI15. Both topologies have their own retrained linear controls. The fixed-random control uses one phase vector for every function and fits only its threshold.
+- Each trained family receives the same search limits. A 64-vector phase pool is shared across functions of a given input size. Fully resolved zero-start clean trajectories supply the scores and starting states for the pool wherever possible. Other candidates may use a stationary TCMT proxy. If neither route supplies a candidate with all clean scores, partially resolved clean candidates can receive the same noisy training and test protocol and carry an unresolved status. Up to three gradient restarts with 42 proxy evaluations apiece refine candidates with complete proxy scores. Up to 14 additional phase vectors receive clean zero-start checks, followed by separately zero-starting every noisy training sample for each of up to three finalists. Fitted test candidates are locked to their bias and threshold before any held-out samples for that batch are evaluated. Stationary roots and proxy scores never count toward coverage.
+- There are 256 training and 512 independently seeded holdout draws per function, balanced across codewords. The stages share an input-size-specific noise realization across controls. They use 1% Gaussian relative drive-amplitude jitter with total power renormalized to 10 mW, and additive I and Q noise of `3e-5 sqrt(W)` per quadrature. Coverage requires at least 95% held-out accuracy and fully resolved training, nominal codeword, and holdout trajectories. The summary keeps unresolved fits and absent evaluation separate. Comparison against the transfer model uses the same complex port convention and frozen threshold, on clean codewords with cold and dynamically seeded transfer initializations.
+- The binary Function ID is `sum(label[i] * 2**i)` for ascending input codewords. All 16 two-input functions are scheduled. Of the 40 three-input functions, 24 are nonseparable with respect to a linear threshold, including parity. The prespecified list is generated by exact small-integer threshold enumeration and a reproducible stratified draw. XOR has ID 6 and parity-3 has ID 150.
+- The SPM and XPM Kerr multipliers are 1 for same-direction circulation and 2 for opposite-direction circulation, respectively. Setting one multiplier to zero leaves the other at its baseline value. The SPM-only and XPM-only meshes each retrain their phases and threshold on the same budget. AlGaAsOI TPA is zero throughout. The detuning stage adds a static resonance shift while holding the pump frequency, phases, total power, and threshold fixed. The common offsets span both signs through half the cold linewidth, and five paired seeds generate independent offsets normalized to the same RMS across the 13 rings.
+
 ## Scope and limitations
 
 - This is a numerical study. No fabricated device or experimental data are included.
