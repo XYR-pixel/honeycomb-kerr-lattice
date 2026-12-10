@@ -227,3 +227,29 @@ MIT License; see `LICENSE`.
 ## Contact
 
 Please open a GitHub issue for questions about the code or data.
+
+## Optics Express revision: single-node checks, SOI example verification and figures
+
+These scripts support the Optics Express manuscript ("Bias-tunable direction-dependent Kerr phase in six-port microrings and its cascade through a crossing-free microring mesh"). They expect the round-1 and round-2 result folders in `../trainable-mesh-results/` (the default; see the `--results` option of the figure script).
+
+```powershell
+. D:/newpaper/trainable-mesh-results/env.ps1     # TMP and BLAS threads on D:, one thread
+# Single node: 0.210 power-transmission difference, measurable P_outW/P_ref, common-mode shift,
+# separate cross-Kerr / cross-TPA ablation of C_XOR, design map (Fig. 2e), heater power (~25 s)
+python models/check_single_node_and_ablations.py          # -> data/reference/oe_single_node_and_ablations.json
+# Zero-start TCMT replay of the frozen round-1 SOI example (79 mW): clean patterns, 3x512 held-out
+# samples, and a 0 -> 118.5 -> 0 mW sweep (about 1 min in total)
+python models/run_soi_example_tcmt.py --stage patterns --out ../trainable-mesh-results/round-3-soi-example
+python models/run_soi_example_tcmt.py --stage heldout  --out ../trainable-mesh-results/round-3-soi-example
+python models/run_soi_example_tcmt.py --stage sweep --variants full --out ../trainable-mesh-results/round-3-soi-example
+# Figures 1-5 of the manuscript (vector PDF + PNG)
+python figures/plot_oe_figures.py --out build/oe_figures
+```
+
+Copies of the three round-3 summary files are in `data/reference/oe_round3/`.
+
+Definitions used in the manuscript:
+- `through_power_transmission_difference` = |T⁺_WW|² − |T⁻_WW|² of the two ring modes (0.210 at 50 mW, θ = 0.25π, −3.5 GHz, instantaneous Kerr+TPA, lossless AMZI). `complex_through_difference_abs` = |T⁺_WW − T⁻_WW| (0.225, the number quoted in the earlier letter). The measurable quantities are `P_outW_over_Pin` and `P_ref_over_Pin`, the powers leaving the AMZI.
+- The ablation "cross Kerr off" sets only the cross-phase factor to 0 (cross-TPA kept); "cross TPA off" does the opposite.
+
+Limits: instantaneous Kerr model; heating and carriers are not included in these scripts; the TCMT replay uses the instantaneous AMZI connection (the arm-delay check is in round 2).
