@@ -1,6 +1,5 @@
 # Programmable in-network Kerr nonlinearity in a crossing-free microring honeycomb lattice
 
-**Authors:** Yurui Cui, Qianchen Xu, Yinqing Li, Xueying Tian, and Wang Zhang (Jilin University)  
 **Status:** manuscript under review.
 
 This repository contains the numerical model, archived data, and figure-generation scripts for the manuscript. The study is numerical; no experimental data are included.
