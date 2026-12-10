@@ -1,7 +1,7 @@
 # Programmable in-network Kerr nonlinearity in a crossing-free microring honeycomb lattice
 
 **Authors:** Yurui Cui, Qianchen Xu, Yinqing Li, Xueying Tian, and Wang Zhang (Jilin University)  
-**Status:** submitted to *Optics Letters*; the DOI will be added after publication.
+**Status:** manuscript under review.
 
 This repository contains the numerical model, archived data, and figure-generation scripts for the manuscript. The study is numerical; no experimental data are included.
 
@@ -135,10 +135,6 @@ The archived files in `data/` are the versions used for the manuscript. Reruns w
 - The commercial photonic circuit simulator is not included; only its exported results are provided.
 - The artwork in `data/artwork/` is illustrative and is not a fabrication-ready layout.
 - The p-i-n/thermal results use a lumped, first-order per-ring model with the assumptions documented in `models/pin_and_power.py` and `models/thermal_tcmt.py`; they are model estimates, not device-calibrated worst-case predictions.
-
-## Citation
-
-Y. Cui, Q. Xu, Y. Li, X. Tian, and W. Zhang, "Programmable in-network Kerr nonlinearity in a crossing-free microring honeycomb lattice," submitted to Optics Letters (2026). Please cite the published version once available.
 
 ## License
 
